@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Icon of the Seas • Pub Crawl</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #1b3a5c;
+    --navy-dark:   #0e2238;
+    --navy-mid:    #234b78;
+    --sky:         #c8dff0;
+    --sky-light:   #e8f4fb;
+    --ocean-blue:  #2d7db3;
+    --brass:       #b07d2e;
+    --brass-light: #d4a44c;
+    --rope:        #c8a96e;
+    --coral:       #d95f3b;
+    --teal:        #2a9d8f;
+    --teal-light:  #4fbdae;
+    --sand:        #f5f0e8;
+    --white:       #ffffff;
+    --text-dark:   #1b2d42;
+    --text-mid:    #3a5878;
+    --text-light:  #6a8ba8;
+    --card:        #ffffff;
+    --card-border: #c8dff0;
+    --page-bg:     #dcedf8;
+    --checked-bg:  #e8f7f5;
+    --checked-border: #2a9d8f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--page-bg);
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle diagonal stripe texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 28px,
+      rgba(27,58,92,0.035) 28px,
+      rgba(27,58,92,0.035) 29px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 100%);
+    text-align: center;
+    padding: 28px 20px 24px;
+    border-bottom: 4px solid var(--brass);
+    box-shadow: 0 4px 24px rgba(14,34,56,0.25);
+  }
+
+  /* Rope border decoration */
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0; right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--brass-light) 0px, var(--brass-light) 8px,
+      var(--brass) 8px, var(--brass) 16px
+    );
+  }
+
+  .ship-badge {
+    display: inline-block;
+    background: var(--brass);
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 10vw, 76px);
+    letter-spacing: 5px;
+    line-height: 0.9;
+    color: var(--white);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+
+  .header h1 em {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(16px, 4vw, 26px);
+    letter-spacing: 3px;
+    color: var(--brass-light);
+    margin-top: 6px;
+  }
+
+  .header-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  /* Score Banner */
+  .score-banner {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    border-bottom: 3px solid var(--brass);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 16px rgba(14,34,56,0.2);
+  }
+
+  .score-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .score-anchor {
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .score-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sky);
+    opacity: 0.7;
+    line-height: 1;
+    font-weight: 500;
+  }
+
+  .score-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--brass-light);
+  }
+
+  .score-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .progress-ring-wrap {
+    position: relative;
+    width: 46px;
+    height: 46px;
+  }
+
+  .progress-ring-wrap svg { transform: rotate(-90deg); }
+
+  .progress-ring-bg { stroke: rgba(200,223,240,0.2); }
+  .progress-ring-fill {
+    stroke: var(--teal-light);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease;
+  }
+
+  .progress-pct {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12px;
+    color: var(--teal-light);
+  }
+
+  .score-completed {
+    text-align: right;
+  }
+
+  .score-completed .score-label { display: block; }
+  .score-completed .score-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: var(--teal-light);
+    letter-spacing: 1px;
+  }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid rgba(200,223,240,0.3);
+    color: var(--sky);
+    opacity: 0.7;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--coral); color: var(--coral); opacity: 1; }
+
+  /* Main */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 20px 12px 100px;
+  }
+
+  /* Rank Card */
+  .rank-bar {
+    background: var(--white);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(27,58,92,0.08);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .rank-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+
+  .rank-info { flex: 1; }
+
+  .rank-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .rank-subtitle {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .rank-progress {
+    background: var(--sky);
+    border-radius: 4px;
+    height: 6px;
+    margin: 8px 0 4px;
+    overflow: hidden;
+  }
+
+  .rank-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--ocean-blue), var(--teal));
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+
+  .rank-next {
+    font-size: 11px;
+    color: var(--text-light);
+  }
+
+  /* Rules */
+  .rules-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(27,58,92,0.15);
+  }
+
+  .rules-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--brass-light);
+    margin-bottom: 8px;
+  }
+
+  .rules-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+  .rules-card li {
+    font-size: 12px;
+    color: var(--sky);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.45;
+  }
+
+  .rules-card li::before {
+    content: '⚓';
+    position: absolute;
+    left: 0;
+    font-size: 9px;
+    top: 2px;
+  }
+
+  /* Venue Section */
+  .venue-section {
+    margin-bottom: 12px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid var(--card-border);
+    background: var(--white);
+    box-shadow: 0 2px 8px rgba(27,58,92,0.06);
+    transition: box-shadow 0.3s, border-color 0.3s;
+  }
+
+  .venue-section.completed {
+    border-color: var(--teal);
+    box-shadow: 0 2px 16px rgba(42,157,143,0.15);
+  }
+
+  .venue-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--sky-light);
+    border-bottom: 1px solid var(--card-border);
+    transition: background 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .venue-section.completed .venue-header {
+    background: var(--checked-bg);
+    border-bottom-color: rgba(42,157,143,0.25);
+  }
+
+  .venue-header:active { background: var(--sky); }
+
+  .venue-emoji {
+    font-size: 24px;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    border: 1.5px solid var(--card-border);
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(27,58,92,0.08);
+  }
+
+  .venue-info { flex: 1; min-width: 0; }
+
+  .venue-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+
+  .venue-deck {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+  }
+
+  .venue-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .venue-pts-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--brass);
+    background: rgba(176,125,46,0.12);
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid rgba(176,125,46,0.2);
+  }
+
+  .venue-check-count {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+  }
+
+  .venue-chevron {
+    font-size: 11px;
+    color: var(--text-light);
+    transition: transform 0.25s;
+    margin-left: 2px;
+  }
+  .venue-section.open .venue-chevron { transform: rotate(180deg); }
+
+  /* Drinks */
+  .drinks-list {
+    display: none;
+    padding: 8px;
+    gap: 6px;
+    flex-direction: column;
+  }
+  .venue-section.open .drinks-list { display: flex; }
+
+  .drink-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: var(--sky-light);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .drink-item:active { transform: scale(0.98); }
+
+  .drink-item.checked {
+    background: var(--checked-bg);
+    border-color: var(--checked-border);
+  }
+
+  .drink-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--white);
+    transition: all 0.2s;
+    background: var(--white);
+  }
+
+  .drink-item.checked .drink-checkbox {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+
+  .drink-details { flex: 1; min-width: 0; }
+
+  .drink-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .drink-desc {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .drink-type-badge {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    border: 1px solid;
+  }
+
+  .drink-type-badge.cocktail  { background: rgba(45,125,179,0.1);  color: var(--ocean-blue); border-color: rgba(45,125,179,0.25); }
+  .drink-type-badge.shot      { background: rgba(217,95,59,0.1);   color: var(--coral);       border-color: rgba(217,95,59,0.25); }
+  .drink-type-badge.beer      { background: rgba(176,125,46,0.1);  color: var(--brass);       border-color: rgba(176,125,46,0.25); }
+  .drink-type-badge.wine      { background: rgba(120,60,150,0.1);  color: #8a4aaa;            border-color: rgba(120,60,150,0.25); }
+  .drink-type-badge.bubbly    { background: rgba(45,125,179,0.06); color: var(--text-mid);    border-color: var(--card-border); }
+
+  .drink-pts {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: var(--brass);
+    flex-shrink: 0;
+    min-width: 28px;
+    text-align: right;
+  }
+
+  /* Shot separator */
+  .separator {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    padding: 2px 0 4px;
+    opacity: 0.7;
+  }
+
+  /* Venue complete row */
+  .venue-complete-row {
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--teal);
+    padding: 8px 0 4px;
+    border-top: 1px dashed rgba(42,157,143,0.3);
+    margin-top: 2px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--navy);
+    border: 1.5px solid var(--brass);
+    color: var(--brass-light);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    padding: 10px 24px;
+    border-radius: 30px;
+    z-index: 999;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+    box-shadow: 0 4px 24px rgba(14,34,56,0.3);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Confetti */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 500;
+  }
+
+  /* Trophy screen */
+  .trophy-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(14,34,56,0.97);
+    z-index: 600;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+  }
+  .trophy-screen.show { display: flex; }
+  .trophy-emoji { font-size: 80px; margin-bottom: 16px; }
+  .trophy-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 46px;
+    letter-spacing: 4px;
+    color: var(--brass-light);
+  }
+  .trophy-sub {
+    font-size: 14px;
+    color: var(--sky);
+    margin: 12px 0 28px;
+    line-height: 1.6;
+    max-width: 320px;
+  }
+  .trophy-close {
+    background: linear-gradient(135deg, var(--brass), var(--brass-light));
+    color: var(--white);
+    border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    padding: 13px 36px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(176,125,46,0.4);
+  }
+
+  /* Animations */
+  @keyframes completePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(42,157,143,0.4); }
+    70%  { box-shadow: 0 0 0 12px rgba(42,157,143,0); }
+    100% { box-shadow: 0 0 0 0 rgba(42,157,143,0); }
+  }
+  .venue-section.just-completed { animation: completePulse 0.6s ease; }
+
+  @keyframes scoreUp {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  .score-number.bump { animation: scoreUp 0.3s ease; }
+
+  /* Nautical divider between venues */
+  .nautical-divider {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+    padding: 2px 0 10px;
+    opacity: 0.4;
+    letter-spacing: 4px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="trophy-screen" id="trophyScreen">
+  <div class="trophy-emoji">🏆</div>
+  <div class="trophy-title">LEGEND OF THE SEAS</div>
+  <div class="trophy-sub">You've conquered every bar on Icon of the Seas.<br>That's a feat worthy of a captain's salute. Full marks, sailor.</div>
+  <button class="trophy-close" onclick="closeTrophy()">Keep the Party Going 🥂</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="header">
+  <div class="ship-badge">⚓ ROYAL CARIBBEAN</div>
+  <h1>PUB CRAWL<em>Icon of the Seas</em></h1>
+</div>
+
+<div class="score-banner">
+  <div class="score-left">
+    <div class="score-anchor">⚓</div>
+    <div>
+      <div class="score-label">Points Earned</div>
+      <div class="score-number" id="totalScore">0</div>
+    </div>
+  </div>
+  <div class="score-right">
+    <div class="score-completed">
+      <span class="score-label">Drinks</span>
+      <span class="score-val" id="completedCount">0 / 0</span>
+    </div>
+    <div class="progress-ring-wrap">
+      <svg width="46" height="46" viewBox="0 0 46 46">
+        <circle class="progress-ring-bg" cx="23" cy="23" r="19" fill="none" stroke-width="4"/>
+        <circle class="progress-ring-fill" id="progressRing" cx="23" cy="23" r="19" fill="none" stroke-width="4"
+          stroke-dasharray="119.4" stroke-dashoffset="119.4"/>
+      </svg>
+      <div class="progress-pct" id="progressPct">0%</div>
+    </div>
+    <button class="reset-btn" onclick="confirmReset()">Reset</button>
+  </div>
+</div>
+
+<main>
+
+  <div class="rank-bar">
+    <div class="rank-icon" id="rankIcon">🧃</div>
+    <div class="rank-info">
+      <div class="rank-title" id="rankTitle">Landlubber</div>
+      <div class="rank-subtitle" id="rankSub">Start your crawl to earn your sea legs</div>
+      <div class="rank-progress">
+        <div class="rank-progress-fill" id="rankProgressFill" style="width:0%"></div>
+      </div>
+      <div class="rank-next" id="rankNext">Next rank at 50 pts</div>
+    </div>
+  </div>
+
+  <div class="rules-card">
+    <h3>📜 Rules of the Crawl</h3>
+    <ul>
+      <li>Tap each drink as you order it — no phantom sips!</li>
+      <li>Shots earn the most points — 15 pts each. Pace yourself, sailor.</li>
+      <li>Cocktails = 10 pts · Shots = 15 pts · Beer/Wine = 8 pts · Bubbly = 12 pts</li>
+      <li>Finish all drinks at a venue for a <strong style="color:var(--brass-light)">+25 venue bonus!</strong></li>
+      <li>Progress saves automatically — close the page and return anytime.</li>
+    </ul>
+  </div>
+
+  <div id="venueContainer"></div>
+
+</main>
+
+<script>
+const POINTS = { cocktail: 10, shot: 15, beer: 8, wine: 8, bubbly: 12 };
+const VENUE_BONUS = 25;
+
+const RANKS = [
+  { min: 0,   icon: '🧃', title: 'Landlubber',       sub: 'Start your crawl to earn your sea legs' },
+  { min: 50,  icon: '⛵', title: 'First Mate',        sub: "You've got your sea legs now" },
+  { min: 120, icon: '🦜', title: 'Deck Hand',         sub: "The ship's crew knows your name" },
+  { min: 220, icon: '🧭', title: 'Navigator',         sub: 'Charting a course through every bar' },
+  { min: 350, icon: '🪝', title: 'Boatswain',         sub: 'A true salty dog of the high seas' },
+  { min: 500, icon: '🦈', title: 'Cruise Director',   sub: "You run this ship, don't you?" },
+  { min: 700, icon: '👑', title: "Captain's Table",   sub: 'Reserved only for true legends' },
+];
+
+const venues = [
+  {
+    id: 'lobby1400',
+    name: '1400 Lobby Bar',
+    deck: 'Deck 5 · Royal Promenade',
+    emoji: '🏛️',
+    drinks: [
+      { id: 'l1', name: 'Promenade Sunset', type: 'cocktail', desc: 'Tequila, hibiscus, fresh lime, smoked salt rim' },
+      { id: 'l2', name: 'Shipyard Smash', type: 'cocktail', desc: 'Bourbon, honeycomb syrup, lemon, fresh thyme' },
+      { id: 'l3', name: 'Welcome Aboard Shot', type: 'shot', desc: 'Fireball, pineapple juice, coconut cream — the official kicker' },
+    ]
+  },
+  {
+    id: 'duelingpianos',
+    name: 'Dueling Pianos',
+    deck: 'Deck 6 · Royal Promenade',
+    emoji: '🎹',
+    drinks: [
+      { id: 'dp1', name: 'Snap, Crackle, Pop', type: 'cocktail', desc: 'The signature — vodka, elderflower, champagne, popping candy rim' },
+      { id: 'dp2', name: 'Piano Man Mule', type: 'cocktail', desc: 'Dark rum, ginger beer, lime, aromatic bitters in a copper mug' },
+      { id: 'dp3', name: 'High Note Shot', type: 'shot', desc: "Baileys, Kahlúa, cream — dropped into a shot of espresso" },
+    ]
+  },
+  {
+    id: 'musichall',
+    name: 'Music Hall',
+    deck: 'Decks 4–5 · Entertainment',
+    emoji: '🎸',
+    drinks: [
+      { id: 'mh1', name: 'Sweet Home Alabama', type: 'cocktail', desc: 'Vodka, peach purée, fresh lemon juice, brewed sweet tea — the signature' },
+      { id: 'mh2', name: 'Bon Jovi Bomber', type: 'beer', desc: 'Ice-cold draft with a whiskey sidecar — classic rock combo' },
+      { id: 'mh3', name: 'Encore Shot', type: 'shot', desc: "Jäger drop shot — for when one set isn't enough" },
+    ]
+  },
+  {
+    id: 'schooner',
+    name: 'Schooner Bar',
+    deck: 'Deck 6 · Royal Promenade',
+    emoji: '🚢',
+    drinks: [
+      { id: 'sc1', name: 'Mariner Old Fashioned', type: 'cocktail', desc: 'Rye whiskey, Angostura bitters, demerara sugar, wide orange peel' },
+      { id: 'sc2', name: "Captain's Manhattan", type: 'cocktail', desc: 'Bulleit rye, sweet vermouth, Luxardo cherry, smoked glass finish' },
+      { id: 'sc3', name: 'Anchor Drop Shot', type: 'shot', desc: 'Vodka, Blue Curaçao, lime — sinks straight to the bottom' },
+    ]
+  },
+  {
+    id: 'pointfeather',
+    name: 'Point & Feather',
+    deck: 'Deck 5 · Royal Promenade',
+    emoji: '🍺',
+    drinks: [
+      { id: 'pf1', name: 'Proper Pint', type: 'beer', desc: 'English bitter on tap — no frills, just proper pub perfection' },
+      { id: 'pf2', name: 'Dart Night Shandy', type: 'beer', desc: 'Pale ale mixed with lemonade — refreshing and deceptively drinkable' },
+      { id: 'pf3', name: 'Pub Skull Shot', type: 'shot', desc: "Jameson, honey ginger whiskey — warming, smooth, and dangerous" },
+    ]
+  },
+  {
+    id: 'boleros',
+    name: 'Boleros Latin Bar',
+    deck: 'Deck 6 · Royal Promenade',
+    emoji: '💃',
+    drinks: [
+      { id: 'bo1', name: 'Guava Cha-Cha Mojito', type: 'cocktail', desc: 'White rum, fresh mint, guava, lime, splash of Prosecco' },
+      { id: 'bo2', name: 'Passion Fruit Caipirinha', type: 'cocktail', desc: 'Cachaça, passion fruit pulp, sugar, crushed lime' },
+      { id: 'bo3', name: 'Caliente Shot', type: 'shot', desc: 'Gold tequila, three dashes hot sauce, lime squeeze — ándale!' },
+    ]
+  },
+  {
+    id: 'lousjazz',
+    name: "Lou's Jazz 'n Blues",
+    deck: 'Deck 8 · Central Park',
+    emoji: '🎷',
+    drinks: [
+      { id: 'lj1', name: 'Jazzy Sass', type: 'cocktail', desc: 'The staff-recommended signature — bitters-forward, bourbon, honey, lemon mist' },
+      { id: 'lj2', name: 'Midnight in New Orleans', type: 'cocktail', desc: 'Dark rum, chicory cold brew, vanilla cream, fresh nutmeg' },
+      { id: 'lj3', name: 'Blue Note Shot', type: 'shot', desc: 'Blueberry vodka, Blue Curaçao, lime squeeze — the colour of jazz' },
+    ]
+  },
+  {
+    id: 'bubbles',
+    name: 'Bubbles Champagne Bar',
+    deck: 'Deck 8 · Central Park',
+    emoji: '🥂',
+    drinks: [
+      { id: 'bu1', name: 'Classic Champagne', type: 'bubbly', desc: "Chilled Moët — because you deserve it on the world's biggest ship" },
+      { id: 'bu2', name: 'Central Park Kir Royale', type: 'bubbly', desc: 'Champagne, crème de cassis, edible flower garnish' },
+      { id: 'bu3', name: 'Gold Rush Fizz', type: 'bubbly', desc: 'Champagne, St-Germain elderflower, edible gold dust — very extra, very right' },
+    ]
+  },
+  {
+    id: 'overlook',
+    name: 'The Overlook Bar',
+    deck: 'Deck 14 · AquaDome',
+    emoji: '🌊',
+    drinks: [
+      { id: 'ov1', name: 'Ocean Horizon', type: 'cocktail', desc: 'Coconut rum, blue spirulina, pineapple, lime — the sea in a glass' },
+      { id: 'ov2', name: 'Aqua Elevation', type: 'cocktail', desc: 'Gin, cucumber, yuzu, premium tonic — 160° ocean views included' },
+      { id: 'ov3', name: 'Depth Charge Shot', type: 'shot', desc: 'Sailor Jerry rum dropped into pale ale — make a real splash' },
+    ]
+  },
+  {
+    id: 'ryebean',
+    name: 'Rye & Bean',
+    deck: 'Deck 15 · AquaDome',
+    emoji: '☕',
+    drinks: [
+      { id: 'rb1', name: 'Espresso Martini Royale', type: 'cocktail', desc: 'Triple-shot espresso, vanilla vodka, Kahlúa, salted caramel foam' },
+      { id: 'rb2', name: 'Cold Brew Old Fashioned', type: 'cocktail', desc: 'Bourbon, cold brew concentrate, bitters, orange zest' },
+      { id: 'rb3', name: 'Turbo Shot', type: 'shot', desc: 'Espresso, Baileys, Frangelico — liquid energy in a glass' },
+    ]
+  },
+  {
+    id: 'hideaway',
+    name: 'Hideaway Bar',
+    deck: 'Deck 16 · Thrill Island (Adults Only)',
+    emoji: '🏊',
+    drinks: [
+      { id: 'hi1', name: 'Oh Mai Gawd', type: 'cocktail', desc: 'The famous 20-iteration signature — rum, coconut, mango, chilli rim' },
+      { id: 'hi2', name: 'Suspended in Time', type: 'cocktail', desc: 'Vodka, lychee, jasmine tea, floating edible pearl — infinity pool vibes' },
+      { id: 'hi3', name: 'Cannonball Shot', type: 'shot', desc: 'Gold tequila, triple sec, watermelon juice — jump right in!' },
+    ]
+  },
+  {
+    id: 'limecoconut',
+    name: 'Lime & Coconut',
+    deck: 'Decks 15–17 · Pool Areas',
+    emoji: '🥥',
+    drinks: [
+      { id: 'lc1', name: 'Classic Piña Colada', type: 'cocktail', desc: 'Bacardi, coconut cream, pineapple — the one that started it all' },
+      { id: 'lc2', name: 'Mango Chili Margarita', type: 'cocktail', desc: 'Tequila, mango purée, Tajín rim, fresh lime — tropical fire' },
+      { id: 'lc3', name: 'Sunburn Shot', type: 'shot', desc: 'Rumchata, strawberry schnapps, OJ — the colour of your shoulders' },
+    ]
+  },
+  {
+    id: 'playmakers',
+    name: 'Playmakers Sports Bar',
+    deck: 'Deck 6 · Royal Promenade',
+    emoji: '🏈',
+    drinks: [
+      { id: 'pm1', name: 'Gameday Draft', type: 'beer', desc: "Ice-cold Bud Light — simple, cold, perfect for screaming at the screen" },
+      { id: 'pm2', name: 'MVP Whiskey Ginger', type: 'cocktail', desc: "Maker's Mark, ginger ale, splash of lemon — the all-star order" },
+      { id: 'pm3', name: 'Hail Mary Shot', type: 'shot', desc: 'Goldschläger, cinnamon whiskey — for desperate fourth-quarter moments' },
+    ]
+  },
+  {
+    id: 'cantina',
+    name: 'Cantina Fresca',
+    deck: 'Deck 15 · Thrill Island',
+    emoji: '🌮',
+    drinks: [
+      { id: 'ca1', name: 'Waterslide Paloma', type: 'cocktail', desc: 'Blanco tequila, fresh grapefruit, wildflower honey, salted rim' },
+      { id: 'ca2', name: 'Frozen Mezcal Marg', type: 'cocktail', desc: 'Mezcal, frozen lime, agave nectar, smoky chipotle float' },
+      { id: 'ca3', name: 'Fuego Shot', type: 'shot', desc: 'Añejo tequila, chipotle bitters, lime — feel the fire' },
+    ]
+  },
+  {
+    id: 'spotlight',
+    name: 'Spotlight Karaoke',
+    deck: 'Deck 5 · Royal Promenade',
+    emoji: '🎤',
+    drinks: [
+      { id: 'sp1', name: 'Liquid Courage', type: 'cocktail', desc: 'Vodka, pineapple, Blue Curaçao, lime — the pre-performance essential' },
+      { id: 'sp2', name: 'Sweet Caroline', type: 'cocktail', desc: 'Rosé, strawberry purée, fresh mint, splash of bubbles — ba ba baaaaa' },
+      { id: 'sp3', name: 'Mic Drop Shot', type: 'shot', desc: 'Fireball, apple schnapps, cranberry — nail it, then drop it' },
+    ]
+  },
+];
+
+// ─── Storage ────────────────────────────────────────────────
+const STORAGE_KEY = 'icon_pub_crawl_v2';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : { checked: {} };
+  } catch { return { checked: {} }; }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  if (window.storage) {
+    window.storage.set('pub_crawl_v2', JSON.stringify(state.checked)).catch(() => {});
+  }
+}
+
+async function loadArtifactStorage() {
+  if (!window.storage) return;
+  try {
+    const r = await window.storage.get('pub_crawl_v2');
+    if (r && r.value) state.checked = JSON.parse(r.value);
+  } catch {}
+}
+
+let state = loadState();
+
+// ─── Scoring ─────────────────────────────────────────────────
+function isVenueDone(venue) {
+  return venue.drinks.length > 0 && venue.drinks.every(d => state.checked[d.id]);
+}
+
+function getTotalScore() {
+  let score = 0;
+  venues.forEach(v => {
+    v.drinks.forEach(d => { if (state.checked[d.id]) score += POINTS[d.type] || 10; });
+    if (isVenueDone(v)) score += VENUE_BONUS;
+  });
+  return score;
+}
+
+function getVenueScore(venue) {
+  let s = venue.drinks.filter(d => state.checked[d.id]).reduce((a, d) => a + (POINTS[d.type] || 10), 0);
+  if (isVenueDone(venue)) s += VENUE_BONUS;
+  return s;
+}
+
+function getTotalItems() { return venues.reduce((a, v) => a + v.drinks.length, 0); }
+function getCheckedCount() { return Object.values(state.checked).filter(Boolean).length; }
+
+function getRank(score) {
+  let rank = RANKS[0];
+  RANKS.forEach(r => { if (score >= r.min) rank = r; });
+  return rank;
+}
+function getNextRank(score) {
+  return RANKS.find(r => r.min > score) || null;
+}
+
+// ─── UI Updates ──────────────────────────────────────────────
+function updateScoreboard() {
+  const score = getTotalScore();
+  const checked = getCheckedCount();
+  const total = getTotalItems();
+
+  document.getElementById('totalScore').textContent = score;
+  document.getElementById('completedCount').textContent = `${checked} / ${total}`;
+
+  const pct = total > 0 ? checked / total : 0;
+  document.getElementById('progressRing').style.strokeDashoffset = 119.4 * (1 - pct);
+  document.getElementById('progressPct').textContent = Math.round(pct * 100) + '%';
+
+  const rank = getRank(score);
+  const next = getNextRank(score);
+  document.getElementById('rankIcon').textContent = rank.icon;
+  document.getElementById('rankTitle').textContent = rank.title;
+  document.getElementById('rankSub').textContent = rank.sub;
+
+  if (next) {
+    const prev = getRank(score === 0 ? 0 : score);
+    const progress = next.min > prev.min ? Math.max(0, (score - prev.min) / (next.min - prev.min)) : 1;
+    document.getElementById('rankProgressFill').style.width = Math.min(100, progress * 100) + '%';
+    document.getElementById('rankNext').textContent = `Next rank at ${next.min} pts — ${Math.max(0, next.min - score)} to go`;
+  } else {
+    document.getElementById('rankProgressFill').style.width = '100%';
+    document.getElementById('rankNext').textContent = '🏆 Maximum rank achieved!';
+  }
+
+  venues.forEach(venue => {
+    const ptsEl = document.getElementById(`venue-pts-${venue.id}`);
+    if (ptsEl) ptsEl.textContent = `${getVenueScore(venue)} pts`;
+    const sec = document.getElementById(`venue-section-${venue.id}`);
+    if (sec) sec.classList.toggle('completed', isVenueDone(venue));
+    const cnt = document.getElementById(`venue-count-${venue.id}`);
+    if (cnt) {
+      const done = venue.drinks.filter(d => state.checked[d.id]).length;
+      cnt.textContent = `${done}/${venue.drinks.length}`;
+    }
+    const completeRow = document.getElementById(`venue-complete-row-${venue.id}`);
+    if (completeRow) completeRow.style.display = isVenueDone(venue) ? 'block' : 'none';
+  });
+
+  if (checked === total && total > 0) {
+    setTimeout(() => document.getElementById('trophyScreen').classList.add('show'), 800);
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function bumpScore() {
+  const el = document.getElementById('totalScore');
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+  setTimeout(() => el.classList.remove('bump'), 400);
+}
+
+// ─── Confetti ────────────────────────────────────────────────
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#b07d2e','#2a9d8f','#2d7db3','#d95f3b','#c8dff0','#d4a44c'];
+  const pieces = Array.from({length: 70}, () => ({
+    x: Math.random() * canvas.width,
+    y: -20,
+    r: Math.random() * 7 + 3,
+    d: Math.random() * 3.5 + 1.5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    tilt: Math.random() * 20 - 10,
+    ta: Math.random() * Math.PI * 2,
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.beginPath();
+      ctx.fillStyle = p.color;
+      ctx.ellipse(p.x, p.y, p.r, p.r * 0.5, p.ta, 0, Math.PI * 2);
+      ctx.fill();
+      p.y += p.d;
+      p.x += Math.sin(frame * 0.02 + p.tilt) * 1.5;
+      p.ta += 0.05;
+    });
+    frame++;
+    if (frame < 180) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// ─── Interactions ─────────────────────────────────────────────
+function toggleDrink(drinkId, venueId, type) {
+  state.checked[drinkId] = !state.checked[drinkId];
+  saveState();
+
+  const item = document.getElementById(`drink-${drinkId}`);
+  if (item) {
+    item.classList.toggle('checked', state.checked[drinkId]);
+    const cb = item.querySelector('.drink-checkbox');
+    if (cb) cb.textContent = state.checked[drinkId] ? '✓' : '';
+  }
+
+  if (state.checked[drinkId]) {
+    const pts = POINTS[type] || 10;
+    showToast(`+${pts} PTS · ${type.toUpperCase()} LOGGED 🍹`);
+    bumpScore();
+    const venue = venues.find(v => v.id === venueId);
+    if (venue && isVenueDone(venue)) {
+      const sec = document.getElementById(`venue-section-${venue.id}`);
+      if (sec) { sec.classList.add('just-completed'); setTimeout(() => sec.classList.remove('just-completed'), 700); }
+      setTimeout(() => { showToast(`🎉 VENUE COMPLETE! +${VENUE_BONUS} BONUS!`); launchConfetti(); }, 500);
+    }
+  }
+  updateScoreboard();
+}
+
+function toggleVenue(venueId) {
+  const sec = document.getElementById(`venue-section-${venueId}`);
+  if (!sec) return;
+  const wasOpen = sec.classList.contains('open');
+  document.querySelectorAll('.venue-section.open').forEach(el => el.classList.remove('open'));
+  if (!wasOpen) sec.classList.add('open');
+}
+
+function confirmReset() {
+  if (confirm('Reset all progress? This cannot be undone.')) {
+    state = { checked: {} };
+    saveState();
+    renderVenues();
+    updateScoreboard();
+    document.getElementById('trophyScreen').classList.remove('show');
+  }
+}
+
+function closeTrophy() {
+  document.getElementById('trophyScreen').classList.remove('show');
+}
+
+// ─── Render ───────────────────────────────────────────────────
+function renderVenues() {
+  const container = document.getElementById('venueContainer');
+  container.innerHTML = '';
+
+  venues.forEach((venue, idx) => {
+    if (idx > 0) {
+      const div = document.createElement('div');
+      div.className = 'nautical-divider';
+      div.textContent = '· · ·';
+      container.appendChild(div);
+    }
+
+    const section = document.createElement('div');
+    section.className = 'venue-section' + (isVenueDone(venue) ? ' completed' : '');
+    section.id = `venue-section-${venue.id}`;
+    const done = venue.drinks.filter(d => state.checked[d.id]).length;
+
+    const drinksHTML = venue.drinks.map((drink, di) => {
+      const isShot = drink.type === 'shot';
+      return `
+        ${isShot ? '<div class="separator">— SHOT BONUS —</div>' : ''}
+        <div class="drink-item ${state.checked[drink.id] ? 'checked' : ''}" id="drink-${drink.id}"
+             onclick="toggleDrink('${drink.id}','${venue.id}','${drink.type}')">
+          <div class="drink-checkbox">${state.checked[drink.id] ? '✓' : ''}</div>
+          <div class="drink-details">
+            <div class="drink-name">${drink.name}</div>
+            <div class="drink-desc">${drink.desc}</div>
+          </div>
+          <div class="drink-type-badge ${drink.type}">${drink.type}</div>
+          <div class="drink-pts">+${POINTS[drink.type]}</div>
+        </div>`;
+    }).join('');
+
+    section.innerHTML = `
+      <div class="venue-header" onclick="toggleVenue('${venue.id}')">
+        <div class="venue-emoji">${venue.emoji}</div>
+        <div class="venue-info">
+          <div class="venue-name">${venue.name}</div>
+          <div class="venue-deck">${venue.deck}</div>
+        </div>
+        <div class="venue-meta">
+          <div class="venue-pts-badge" id="venue-pts-${venue.id}">${getVenueScore(venue)} pts</div>
+          <div class="venue-check-count" id="venue-count-${venue.id}">${done}/${venue.drinks.length}</div>
+        </div>
+        <div class="venue-chevron">▼</div>
+      </div>
+      <div class="drinks-list">
+        ${drinksHTML}
+        <div class="venue-complete-row" id="venue-complete-row-${venue.id}"
+             style="display:${isVenueDone(venue) ? 'block' : 'none'}">
+          ✓ VENUE COMPLETE · +${VENUE_BONUS} BONUS EARNED
+        </div>
+      </div>`;
+
+    container.appendChild(section);
+  });
+
+  // Auto-open first incomplete venue
+  const first = venues.find(v => !isVenueDone(v)) || venues[0];
+  if (first) {
+    const el = document.getElementById(`venue-section-${first.id}`);
+    if (el) el.classList.add('open');
+  }
+}
+
+// ─── Init ─────────────────────────────────────────────────────
+async function init() {
+  await loadArtifactStorage();
+  renderVenues();
+  updateScoreboard();
+}
+init();
+</script>
+</body>
+</html>

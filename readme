@@ -1,0 +1,98 @@
+# 🚢 Icon of the Seas — Pub Crawl Tracker
+
+An interactive, phone-friendly pub crawl tracker for Royal Caribbean's Icon of the Seas. Features all 15 bars with unique signature drinks and shots, a running points tally, rank progression, and progress that saves automatically so you can close and return anytime.
+
+**[▶ Play Live Demo](https://YOUR-USERNAME.github.io/icon-pub-crawl/)**
+
+---
+
+## Features
+
+- **15 venues** across the ship with 3 unique drinks each (45 total, zero overlap)
+- **Point system** — Cocktails 10pts · Shots 15pts · Beer/Wine 8pts · Bubbly 12pts
+- **Venue bonus** — Complete all drinks at a venue for +25 bonus points
+- **7 rank titles** from Landlubber → Captain's Table
+- **Auto-saves progress** via localStorage — close the browser and come back anytime
+- **Confetti** when you complete a venue 🎉
+- **Mobile-first** design built for phones
+
+---
+
+## 🚀 Publishing to GitHub Pages (Step-by-Step)
+
+### Option A — GitHub Website (easiest, no software needed)
+
+1. **Create a GitHub account** at [github.com](https://github.com) if you don't have one.
+
+2. **Create a new repository**
+   - Click the **+** icon → **New repository**
+   - Name it: `icon-pub-crawl`
+   - Set to **Public**
+   - Check ✅ **Add a README file**
+   - Click **Create repository**
+
+3. **Upload your files**
+   - Inside your new repo, click **Add file** → **Upload files**
+   - Drag and drop `index.html` (and `README.md` if you want)
+   - Scroll down, click **Commit changes**
+
+4. **Enable GitHub Pages**
+   - Go to your repo → **Settings** tab
+   - Scroll down to **Pages** in the left sidebar
+   - Under **Source**, select **Deploy from a branch**
+   - Branch: `main` · Folder: `/ (root)`
+   - Click **Save**
+
+5. **Wait ~60 seconds**, then your site is live at:
+   ```
+   https://YOUR-USERNAME.github.io/icon-pub-crawl/
+   ```
+
+---
+
+### Option B — Using Git on your computer
+
+```bash
+# 1. Clone your empty repo (replace YOUR-USERNAME)
+git clone https://github.com/YOUR-USERNAME/icon-pub-crawl.git
+cd icon-pub-crawl
+
+# 2. Copy index.html into this folder, then:
+git add index.html
+git commit -m "Add Icon of the Seas pub crawl"
+git push origin main
+
+# 3. Enable GitHub Pages in repo Settings → Pages (see step 4 above)
+```
+
+---
+
+## Sharing With Friends
+
+Once deployed, just share the URL:
+```
+https://YOUR-USERNAME.github.io/icon-pub-crawl/
+```
+
+Each person's progress saves **only on their own device** — everyone keeps their own score independently.
+
+---
+
+## Customizing
+
+All venues and drinks are defined in the `venues` array inside `index.html`. To add or change a drink:
+
+```javascript
+{
+  id: 'unique_id',       // must be unique across ALL drinks
+  name: 'Drink Name',
+  type: 'cocktail',      // cocktail | shot | beer | wine | bubbly
+  desc: 'Description of the drink'
+}
+```
+
+Point values are set in the `POINTS` object at the top of the script.
+
+---
+
+*Built for sailors, adventurers, and anyone brave enough to attempt all 15 bars. Drink responsibly. ⚓*
